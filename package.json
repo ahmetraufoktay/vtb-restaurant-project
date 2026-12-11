@@ -1,0 +1,23 @@
+{
+  "name": "vtb-restaurant-project",
+  "version": "1.0.0",
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmetraufoktay/vtb-restaurant-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ahmetraufoktay/vtb-restaurant-project/issues"
+  },
+  "homepage": "https://github.com/ahmetraufoktay/vtb-restaurant-project#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
