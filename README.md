@@ -1,16 +1,59 @@
-# React + Vite
+#  Restoran Masa ve Sipariş Yönetim Sistemi (TableFlow)
+### 2026-2027 Güz Dönemi Veritabanı Yönetimi Dersi Projesi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Grup Üyeleri
 
-Currently, two official plugins are available:
+- [Ahmet Rauf OKTAY](https://github.com/ahmetraufoktay)
+- [Fatih Eren SÖZEN](https://github.com/fatiheren26)
+- [İsmail ORHAN](https://github.com/ismail9oris38)
+- [Yahya Semih KOÇAK](https://github.com/YahyaSemihKocak)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Klasörler
 
-## React Compiler
+- `client/`: React (Vite) ile yazılan arayüz. Sayfalar `src/pages`, stiller `src/styles` içinde.
+- `server/`: Express ile yazılan API. Endpointler `src/index.js`, veritabanı bağlantısı `src/db.js` içinde.
+- `db/`: PostgreSQL tabloları ve örnek kullanıcı (`schema.sql`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Kurulum
 
-## Expanding the ESLint configuration
+Bilgisayarda Node.js (22 veya üzeri) ve PostgreSQL kurulu olmalı.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Projeyi indirin:
+
+```bash
+git clone https://github.com/ahmetraufoktay/vtb-restaurant-project.git
+cd vtb-restaurant-project
+```
+
+2. Paketleri kurun:
+
+```bash
+npm install
+npm --prefix client install
+npm --prefix server install
+npm --prefix server install bcrypt
+```
+
+3. Veritabanını oluşturup tabloları yükleyin:
+
+```bash
+createdb -h localhost -U postgres tableflow
+psql -h localhost -U postgres -d tableflow -f db/schema.sql
+```
+
+`schema.sql` tekrar çalıştırılırsa `users` tablosu silinip baştan oluşturulur.
+
+4. `server/.env` dosyasındaki bilgileri kendi PostgreSQL kullanıcı adı ve şifrenize göre düzenleyin:
+
+```
+DATABASE_URL=postgres://postgres:sifreniz@localhost:5432/tableflow
+PORT=3000
+```
+
+5. Ana klasörde projeyi başlatın:
+
+```bash
+npm run dev
+```
+
+Arayüz http://localhost:5173, API http://localhost:3000 adresinde açılır. Örnek kullanıcıyla giriş yapmak için kullanıcı adı `rauf`, şifre `1234`.
