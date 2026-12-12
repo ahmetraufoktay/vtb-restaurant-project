@@ -1,0 +1,37 @@
+/* "Cormorant Garamond", serif */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap");
+/* "Nunito Sans", sans-serif */
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+:root {
+  --guzel-yesil: rgb(135, 214, 82);
+}
+html {
+  font-size: 62.5%;
+}
+
+@media screen and (min-width: 768px) {
+  html {
+    font-size: 68.75%;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  html {
+    font-size: 87.5%;
+  }
+}
+
+body {
+  font-size: 1.6rem;
+}

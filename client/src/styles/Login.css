@@ -1,0 +1,120 @@
+#login {
+  --bordo: #6d1f2b;
+  --koyu-bordo: #521620;
+  --krem: #f8f1e4;
+  --altin: #c69c55;
+  --kahve: #3b2a22;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  gap: 2rem;
+
+  background: var(--krem);
+  color: var(--kahve);
+}
+
+#login > h1 {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  padding: 1.5rem;
+  min-width: 100%;
+
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: var(--bordo);
+  color: var(--krem);
+
+  font-family: "Cormorant Garamond", serif;
+
+  border-bottom: 3px solid var(--altin);
+  img {
+    width: 3.5rem;
+    /* siyah ikonu beyaz yapar */
+    filter: invert(1);
+  }
+}
+
+#loginFormContainer {
+  display: flex;
+  flex-grow: 1;
+  padding: 0 1.5rem 2rem;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+
+  font-family: "Nunito Sans", sans-serif;
+  gap: 2rem;
+
+  background-color: white;
+  padding: 3rem;
+  border-radius: 1rem;
+  border-top: 5px solid var(--bordo);
+  box-shadow: 0 0.5rem 2rem rgba(59, 42, 34, 0.15);
+
+  h2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+
+    img {
+      width: 8rem;
+      filter: brightness(0) invert(14%) sepia(45%) saturate(3000%)
+        hue-rotate(325deg);
+    }
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    input {
+      padding: 0.8rem;
+      font-family: inherit;
+      font-size: 1.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #a08c7a;
+
+      &:focus {
+        outline: 2px solid var(--altin);
+        border-color: var(--altin);
+      }
+    }
+  }
+
+  .error {
+    color: #b3261e;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+
+    background: var(--bordo);
+    color: var(--krem);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--koyu-bordo);
+    }
+  }
+}

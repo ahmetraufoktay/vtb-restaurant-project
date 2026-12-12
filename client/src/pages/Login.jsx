@@ -3,6 +3,8 @@
 import "../styles/Login.css";
 import { useNavigate } from "react-router";
 import { useState } from "react";
+import forkSvg from "../assets/login/fork.svg";
+import userSvg from "../assets/login/user.svg";
 
 const ROLE_PAGE = { admin: "/reports", waiter: "/tables", cook: "/kitchen" };
 
@@ -18,8 +20,8 @@ function Login() {
 
     const res = await fetch("/api/login", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({username, pass})
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, pass }),
     });
 
     const data = await res.json();
@@ -31,10 +33,16 @@ function Login() {
 
   return (
     <main id="login">
-      <h1>Restoran Uygulamasına Hoş Geldiniz</h1>
-      <div>
+      <h1>
+        <img src={forkSvg} alt="restaurantLogo" />
+        Restoran Yönetim Sistemi
+      </h1>
+      <div id="loginFormContainer">
         <form id="loginForm" onSubmit={handleSubmit}>
-          <h2>Giriş Yap</h2>
+          <h2>
+            <img src={userSvg} alt="user" />
+            Kullanıcı Girişi
+          </h2>
           <label htmlFor="nameInput">
             Kullanıcı Adı
             <input
