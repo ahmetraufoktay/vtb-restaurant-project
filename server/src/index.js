@@ -13,14 +13,14 @@ app.get("/api/health", async (_req, res) => {
 app.post("/api/login", async (req, res) => {
   const { username, pass } = req.body;
   const { rows } = await pool.query(
-    "SELECT user_id, fname, lname, role, pass_hash FROM users WHERE username = $1 AND active",
+    "SELECT staff_id, fname, lname, duty, password_hash FROM staff WHERE username = $1",
     [username]
   );
   const u = rows[0];
-  if (!u || !(await bcrypt.compare(pass, u.pass_hash))) {
+  if (!u || !(await bcrypt.compare(pass, u.password_hash))) {
     return res.status(401).json({ error: "Kullanıcı adı veya şifre hatalı" });
   }
-  res.json({ user: { id: u.user_id, fname: u.fname, lname: u.lname, role: u.role } });
+  res.json({ user: { id: u.staff_id, fname: u.fname, lname: u.lname, duty: u.duty } });
 });
 
 app.use((err, _req, res, _next) => {
