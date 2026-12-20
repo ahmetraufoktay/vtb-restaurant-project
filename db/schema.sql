@@ -7,7 +7,7 @@ create table staff (
     fname varchar(20) not null,
     lname varchar(20),
     username varchar(20) not null unique,
-    password_hash char(64) not null,
+    password_hash text not null,
     phone varchar(15),
     duty varchar(10) not null check (duty in ('Waiter', 'Cook', 'Manager')),
     salary int default 0
