@@ -6,7 +6,7 @@ import { useState } from "react";
 import forkSvg from "../assets/login/fork.svg";
 import userSvg from "../assets/login/user.svg";
 
-const ROLE_PAGE = { admin: "/reports", waiter: "/tables", cook: "/kitchen" };
+const DUTY_PAGE = { Manager: "/reports", Waiter: "/tables", Cook: "/kitchen" };
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -28,7 +28,7 @@ function Login() {
     if (!res.ok) return setError(data.error);
 
     localStorage.setItem("user", JSON.stringify(data.user));
-    navigate(ROLE_PAGE[data.user.role]);
+    navigate(DUTY_PAGE[data.user.duty]);
   }
 
   return (

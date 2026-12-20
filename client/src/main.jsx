@@ -11,7 +11,7 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route element={<ProtectedRoute roles={["admin"]} />}>
+        <Route element={<ProtectedRoute duties={["Manager"]} />}>
           <Route path="/reports" element={<Reports />} />
         </Route>
         <Route path="*" element={<Navigate to="/login" />} />

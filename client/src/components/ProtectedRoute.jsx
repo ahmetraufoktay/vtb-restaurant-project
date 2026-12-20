@@ -2,11 +2,11 @@
 
 import { Navigate, Outlet } from "react-router";
 
-function ProtectedRoute({ roles }) {
+function ProtectedRoute({ duties }) {
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // giriş yapılmamışsa veya rolü uygun değilse login'e gönder
-  if (!user || !roles.includes(user.role)) {
+  // giriş yapılmamışsa veya görevi uygun değilse login'e gönder
+  if (!user || !duties.includes(user.duty)) {
     return <Navigate to="/login" replace />;
   }
 
