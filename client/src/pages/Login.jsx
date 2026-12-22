@@ -3,10 +3,15 @@
 import "../styles/Login.css";
 import { useNavigate } from "react-router";
 import { useState } from "react";
+import { login } from "../api/auth";
 import forkSvg from "../assets/login/fork.svg";
 import userSvg from "../assets/login/user.svg";
 
-const DUTY_PAGE = { Manager: "/reports", Waiter: "/tables", Cook: "/kitchen" };
+const DUTY_PAGE = {
+  Manager: "/reports",
+  Waiter: "/restaurant",
+  Cook: "/kitchen",
+};
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -18,17 +23,13 @@ function Login() {
     e.preventDefault();
     setError("");
 
-    const res = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, pass }),
-    });
-
-    const data = await res.json();
-    if (!res.ok) return setError(data.error);
-
-    localStorage.setItem("user", JSON.stringify(data.user));
-    navigate(DUTY_PAGE[data.user.duty]);
+    try {
+      const data = await login(username, pass);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      navigate(DUTY_PAGE[data.user.duty]);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
