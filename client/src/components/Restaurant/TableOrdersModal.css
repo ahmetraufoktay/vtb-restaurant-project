@@ -1,0 +1,384 @@
+/* TableOrdersModal.css — tüm kurallar .ordersOverlay altında */
+
+.ordersOverlay {
+  --bordo: #6d1f2b;
+  --krem: #f8f1e4;
+  --altin: #c69c55;
+  --kahve: #3b2a22;
+  --cizgi: rgba(59, 42, 34, 0.12);
+  --kirmizi: #c62828;
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 12, 10, 0.55);
+  backdrop-filter: blur(2px);
+  animation: ordersFade 0.2s ease;
+  color: var(--kahve);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+/* Mobil: alttan açılan tam ekran panel */
+.ordersOverlay .ordersModal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background: var(--krem);
+  animation: ordersSlide 0.25s ease;
+}
+
+.ordersOverlay button {
+  font: inherit;
+  cursor: pointer;
+}
+.ordersOverlay button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.ordersOverlay button:focus-visible {
+  outline: 3px solid var(--altin);
+  outline-offset: 2px;
+}
+
+/* ---------- Başlık ---------- */
+.ordersOverlay .ordersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 1.8rem;
+  background: var(--bordo);
+  color: var(--krem);
+  border-bottom: 3px solid var(--altin);
+}
+.ordersOverlay .ordersHeader h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.ordersOverlay .ordersSub {
+  font-size: 1.3rem;
+  opacity: 0.8;
+}
+.ordersOverlay .ordersClose {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--krem);
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.ordersOverlay .ordersClose:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ordersOverlay .ordersError {
+  margin: 1.2rem 1.8rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--kirmizi);
+  border-radius: 0.6rem;
+  background: #fdecea;
+  color: #8e1414;
+  font-size: 1.4rem;
+}
+
+/* ---------- İçerik ---------- */
+.ordersOverlay .ordersBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.6rem 1.8rem;
+}
+
+.ordersOverlay .ordersEmpty {
+  padding: 4rem 0;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.ordersOverlay ul {
+  list-style: none;
+}
+
+.ordersOverlay .orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ordersOverlay .orderCard {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.2rem;
+  background: white;
+  box-shadow: 0 0.2rem 0.6rem rgba(59, 42, 34, 0.06);
+}
+
+.ordersOverlay .orderCardHeader,
+.ordersOverlay .orderCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ordersOverlay .orderNo {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.ordersOverlay .statusBadge {
+  padding: 0.2rem 1rem;
+  border-radius: 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.ordersOverlay .status-Taken {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+.ordersOverlay .status-Ready {
+  background: #dff3e4;
+  color: #1e6b34;
+}
+.ordersOverlay .status-Served {
+  background: #e3eaf3;
+  color: #34506e;
+}
+
+.ordersOverlay .orderLines {
+  margin: 1rem 0;
+  border-top: 1px dashed var(--cizgi);
+}
+
+.ordersOverlay .orderLine {
+  display: grid;
+  grid-template-columns: 1fr auto auto 2.4rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed var(--cizgi);
+}
+
+.ordersOverlay .lineName {
+  font-weight: 600;
+}
+.ordersOverlay .lineAmount {
+  grid-column: 2;
+  opacity: 0.8;
+}
+.ordersOverlay .lineTotal {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 700;
+}
+.ordersOverlay .lineTotal small,
+.ordersOverlay .menuInfo small {
+  font-weight: 400;
+  font-size: 1.2rem;
+  opacity: 0.65;
+}
+
+.ordersOverlay .lineRemove {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kirmizi);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.ordersOverlay .lineRemove:hover {
+  background: #fdecea;
+}
+
+/* Adet seçici */
+.ordersOverlay .stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cizgi);
+  border-radius: 2rem;
+  background: white;
+}
+.ordersOverlay .stepper button {
+  width: 3rem;
+  height: 3rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bordo);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.ordersOverlay .stepper button:not(:disabled):hover {
+  background: var(--krem);
+}
+.ordersOverlay .stepper span {
+  min-width: 2.4rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ordersOverlay .lockedNote {
+  font-size: 1.25rem;
+  opacity: 0.6;
+}
+
+.ordersOverlay .link {
+  border: none;
+  background: none;
+  padding: 0.2rem 0.4rem;
+  color: var(--kahve);
+  text-decoration: underline;
+  font-size: 1.3rem;
+}
+.ordersOverlay .link.danger {
+  color: var(--kirmizi);
+}
+.ordersOverlay .cancelConfirm {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+}
+
+/* ---------- Alt bar ---------- */
+.ordersOverlay .ordersFooter,
+.ordersOverlay .newOrderBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.4rem 1.8rem;
+  border-top: 1px solid var(--cizgi);
+  background: white;
+}
+
+.ordersOverlay .ordersTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.5rem;
+}
+.ordersOverlay .ordersTotal strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.6rem;
+  color: var(--bordo);
+}
+
+.ordersOverlay .ordersActions {
+  display: flex;
+  gap: 1rem;
+}
+.ordersOverlay .ordersActions .btn {
+  flex: 1;
+}
+
+.ordersOverlay .btn {
+  padding: 1.1rem 1.6rem;
+  border-radius: 1rem;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1.5rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ordersOverlay .btn.primary {
+  background: var(--bordo);
+  color: var(--krem);
+}
+.ordersOverlay .btn.primary:not(:disabled):hover {
+  background: #521620;
+}
+.ordersOverlay .btn.ghost {
+  background: transparent;
+  border-color: var(--cizgi);
+  color: var(--kahve);
+}
+.ordersOverlay .btn.ghost:hover {
+  border-color: var(--altin);
+}
+.ordersOverlay .btn.danger {
+  background: var(--kirmizi);
+  color: white;
+}
+.ordersOverlay .btn.danger:hover {
+  background: #8e1414;
+}
+
+.ordersOverlay .clearConfirm p {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+.ordersOverlay .clearWarn {
+  color: var(--kirmizi);
+  font-weight: 700;
+}
+
+/* ---------- Yeni sipariş ---------- */
+.ordersOverlay .newOrder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+/* Form kaydırılırken toplam ve butonlar altta sabit kalır */
+.ordersOverlay .newOrderBar {
+  position: sticky;
+  bottom: -1.6rem;
+  margin: 0 -1.8rem -1.6rem;
+}
+
+.ordersOverlay .menuGroup h3 {
+  margin-bottom: 0.6rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  color: var(--bordo);
+  border-bottom: 2px solid var(--altin);
+}
+
+.ordersOverlay .menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed var(--cizgi);
+}
+.ordersOverlay .menuItem.out {
+  opacity: 0.5;
+}
+.ordersOverlay .menuInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Tablet ve üstü: ortada kart ---------- */
+@media screen and (min-width: 768px) {
+  .ordersOverlay {
+    align-items: center;
+  }
+  .ordersOverlay .ordersModal {
+    width: min(64rem, 92vw);
+    height: auto;
+    max-height: 88vh;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.35);
+  }
+}
+
+@keyframes ordersFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ordersSlide {
+  from {
+    transform: translateY(3rem);
+    opacity: 0;
+  }
+}
