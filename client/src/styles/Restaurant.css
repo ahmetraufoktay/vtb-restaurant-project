@@ -56,6 +56,34 @@
   font-weight: 600;
 }
 
+.restaurantNav button.userDetails {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 3rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.restaurantNav button.userDetails:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.restaurantNav button.userDetails:focus-visible {
+  outline: 3px solid var(--altin);
+  outline-offset: 2px;
+}
+
+.restaurantNav .logoutHint {
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 1.3rem;
+  opacity: 0.8;
+}
+
 /* Yalnızca nav içindeki ikonlar */
 .restaurantNav .navIcon {
   width: 3.2rem;

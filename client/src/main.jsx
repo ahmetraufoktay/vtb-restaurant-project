@@ -5,6 +5,8 @@ import "./index.css";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Reports from "./pages/Reports";
+import Tables from "./pages/Tables";
+import Reserv from "./pages/Reserv";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -14,8 +16,14 @@ createRoot(document.getElementById("root")).render(
         <Route element={<ProtectedRoute duties={["Manager"]} />}>
           <Route path="/reports" element={<Reports />} />
         </Route>
+        <Route element={<ProtectedRoute duties={["Waiter"]} />}>
+          <Route path="/tables" element={<Tables />} />
+        </Route>
+        <Route element={<ProtectedRoute duties={["Waiter"]} />}>
+          <Route path="/reservations" element={<Reserv />} />
+        </Route>
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
