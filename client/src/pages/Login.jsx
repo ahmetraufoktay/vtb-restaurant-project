@@ -9,7 +9,7 @@ import userSvg from "../assets/login/user.svg";
 
 const DUTY_PAGE = {
   Manager: "/reports",
-  Waiter: "/tables",
+  Waiter: "/waiter",
   Cook: "/kitchen",
 };
 

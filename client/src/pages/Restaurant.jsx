@@ -2,7 +2,6 @@
 
 import "../styles/Restaurant.css";
 import restaurantIcon from "../../public/restaurant.svg";
-import userSVG from "../assets/restaurant/user.svg";
 
 import Table from "../components/Restaurant/Table";
 import TableOrdersModal from "../components/Restaurant/TableOrdersModal";
@@ -17,10 +16,9 @@ import {
 } from "../api/orders";
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 
-export default function Restaurant({ myRestaurant }) {
-  const navigate = useNavigate();
+export default function Restaurant() {
   const user = JSON.parse(localStorage.getItem("user")) ?? {};
   const [tables, setTables] = useState([]);
   const [items, setItems] = useState([]);
@@ -71,11 +69,6 @@ export default function Restaurant({ myRestaurant }) {
     }
   }
 
-  function logout() {
-    localStorage.removeItem("user");
-    navigate("/login", { replace: true });
-  }
-
   function handleTableClick(table) {
     setError("");
     setOrders([]);
@@ -96,18 +89,10 @@ export default function Restaurant({ myRestaurant }) {
           <img className="navIcon" src={restaurantIcon} alt="Restaurant Icon" />
           <h1>TableFlow</h1>
         </div>
-        <h1 className="restaurantName">{myRestaurant.name}</h1>
-        <button
-          type="button"
-          className="userDetails"
-          onClick={logout}
-          title="Çıkış yap"
-          aria-label={`${user.fname ?? "Misafir"}, çıkış yap`}
-        >
-          <img className="navIcon" src={userSVG} alt="" />
-          <h2>{user.fname ?? "Misafir"}</h2>
-          <span className="logoutHint">Çıkış</span>
-        </button>
+        <h1 className="restaurantName">Restoran</h1>
+        <Link className="panelLink" to="/waiter">
+          <span aria-hidden="true">←</span> Garson paneli
+        </Link>
       </nav>
       <main className="restaurantMain">
         {error && !selectedTable && (

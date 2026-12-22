@@ -109,12 +109,14 @@ function Reserv() {
 	}
 
 	return (
-		<WaiterLayout>
+		<WaiterLayout
+			headerAction={
+				<Link className="panel-link" to="/waiter">
+					<span aria-hidden="true">←</span> Garson paneli
+				</Link>
+			}
+		>
 		<div className="reserv-page">
-			<Link className="back-link" to="/tables">
-			<span aria-hidden="true">←</span> Garson paneli
-			</Link>
-
 			<div className="reserv-heading-row">
 			<div>
 				<p className="eyebrow">MASA VE MÜŞTERİ İŞLEMLERİ</p>

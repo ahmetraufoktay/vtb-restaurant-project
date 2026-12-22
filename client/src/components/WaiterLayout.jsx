@@ -1,7 +1,7 @@
 import forkSvg from "../assets/login/fork.svg";
 import "../styles/Waiter.css";
 
-function WaiterLayout({ children }) {
+function WaiterLayout({ children, headerAction }) {
   return (
     <div className="waiter-app">
       <header className="waiter-header">
@@ -14,6 +14,7 @@ function WaiterLayout({ children }) {
             </span>
           </div>
         </div>
+        {headerAction}
       </header>
       <main className="waiter-main">{children}</main>
     </div>
