@@ -108,6 +108,10 @@ function Reserv() {
 		setFormMessage("");
 	}
 
+	const today = new Date().toLocaleDateString("en-CA", {
+		timeZone: "Europe/Istanbul"
+	});
+
 	return (
 		<WaiterLayout
 			headerAction={
@@ -240,35 +244,37 @@ function Reserv() {
 									</td>
 
 									<td className="action-cell">
-										{reservation.reserv_status === "Waiting" && (
+										{reservation.reserv_status === "Waiting" ? (
 											<div className="action-buttons">
-												<button
-													className="arrival-button"
-													onClick={() => handleStatusChange({
-														"table_no": reservation.table_no,
-														"reserv_date": reservation.reserv_date_display,
-														"start_time": reservation.start_time
-													})}
-													type="button"
-												>
-													Müşteri Geldi
-												</button>
+
+												{reservation.reserv_date_display === today && (
+													<button
+														className="arrival-button"
+														onClick={() => handleStatusChange({
+															table_no: reservation.table_no,
+															reserv_date: reservation.reserv_date_display,
+															start_time: reservation.start_time
+														})}
+														type="button"
+													>
+														Müşteri Geldi
+													</button>
+												)}
 
 												<button
 													className="delete-button"
 													onClick={() => handleDelete({
-														"table_no": reservation.table_no,
-														"reserv_date": reservation.reserv_date_display,
-														"start_time": reservation.start_time
+														table_no: reservation.table_no,
+														reserv_date: reservation.reserv_date_display,
+														start_time: reservation.start_time
 													})}
 													type="button"
 												>
 													Sil
 												</button>
-											</div>
-										)}
 
-										{reservation.reserv_status !== "Waiting" && (
+											</div>
+										) : (
 											<span>—</span>
 										)}
 									</td>

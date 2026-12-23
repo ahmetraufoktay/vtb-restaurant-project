@@ -598,9 +598,10 @@
 
 .action-buttons {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    flex-wrap: nowrap;
 }
 
 /* Müşteri Geldi */
