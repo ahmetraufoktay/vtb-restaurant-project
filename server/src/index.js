@@ -1,7 +1,7 @@
 import express from "express";
 import { pool } from "./db.js";
 import authRouter from "./routes/auth.js";
-import tablesRouter from "./routes/tables.js";
+import waiterRouter from "./routes/tables.js";
 import itemsRouter from "./routes/items.js";
 import ordersRouter from "./routes/orders.js";
 import reservationsRouter from "./routes/reservations.js";
@@ -10,7 +10,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/api", authRouter);
-app.use("/api/tables", tablesRouter);
+app.use("/api/waiter", waiterRouter);
 app.use("/api/items", itemsRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/reservations", reservationsRouter);
