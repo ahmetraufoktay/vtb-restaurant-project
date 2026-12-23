@@ -13,6 +13,7 @@ import {
   updateOrderItem,
   removeOrderItem,
   cancelOrder,
+  deliverOrder,
 } from "../api/orders";
 
 import { useEffect, useState } from "react";
@@ -140,6 +141,9 @@ export default function Restaurant() {
           onCancelOrder={(orderId) => act(() => cancelOrder(orderId))}
           onClearTable={async () =>
             (await act(() => clearTable(selectedTableNo))) && closeModal()
+          }
+          onDeliverOrder={(orderId) =>
+            act(() => deliverOrder(orderId))
           }
         />
       )}

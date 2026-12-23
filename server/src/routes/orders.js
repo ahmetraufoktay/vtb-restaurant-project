@@ -12,7 +12,7 @@ async function lockTakenOrder(client, orderId, lockedMessage) {
   if (order.rows.length === 0) {
     throw new HttpError(404, "Sipariş bulunamadı.");
   }
-  if (order.rows[0].order_status !== "Taken") {
+  if (order.rows[0].order_status !== "Taken" && order.rows[0].order_status !== "Ready") {
     throw new HttpError(409, lockedMessage);
   }
 }
@@ -207,6 +207,30 @@ router.delete("/:orderId", async (req, res) => {
       [orderId]
     );
     await client.query("DELETE FROM orders WHERE order_id = $1", [orderId]);
+  });
+
+  res.json({ ok: true });
+});
+
+router.patch("/:orderId", async (req, res) => {
+  const { orderId } = req.params;
+
+  if (!parseInt(orderId)) {
+    throw new HttpError(400, "Eksik sipariş bilgisi");
+  }
+
+  await withTransaction(async (client) => {
+    await lockTakenOrder(
+      client,
+      orderId,
+      "Hazırlanmaya başlanan sipariş iptal edilemez"
+    );
+
+    await client.query(
+      `UPDATE orders SET order_status = 'Served'
+       WHERE order_id = $1 AND order_status = 'Ready'`,
+      [orderId]
+    );
   });
 
   res.json({ ok: true });

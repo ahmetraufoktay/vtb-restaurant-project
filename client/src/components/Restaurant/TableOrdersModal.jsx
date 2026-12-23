@@ -31,6 +31,7 @@ export default function TableOrdersModal({
   onRemoveItem,
   onCancelOrder,
   onClearTable,
+  onDeliverOrder,
 }) {
   // "orders": sipariş listesi, "new": yeni sipariş formu, "clear": temizleme onayı
   const [view, setView] = useState("orders");
@@ -107,6 +108,7 @@ export default function TableOrdersModal({
                   onUpdateItem={onUpdateItem}
                   onRemoveItem={onRemoveItem}
                   onCancelOrder={onCancelOrder}
+                  onDeliverOrder={onDeliverOrder}
                 />
               ))}
             </ul>
@@ -168,18 +170,27 @@ export default function TableOrdersModal({
   );
 }
 
-function OrderCard({ order, stockOf, onUpdateItem, onRemoveItem, onCancelOrder }) {
+function OrderCard({ order, stockOf, onUpdateItem, onRemoveItem, onCancelOrder, onDeliverOrder }) {
   const [confirmCancel, setConfirmCancel] = useState(false);
   const editable = order.order_status === "Taken";
 
   return (
     <li className="orderCard">
       <header className="orderCardHeader">
-        <span className="orderNo">Sipariş #{order.order_id}</span>
+      <span className="orderNo">Sipariş #{order.order_id}</span>
+
+      <div className="orderHeaderActions">
+        {order.order_status === "Ready" && (
+          <button type="button" className="deliverOrderButton" onClick={() => {onDeliverOrder(order.order_id)}}>
+            Teslim et
+          </button>
+        )}
+
         <span className={`statusBadge status-${order.order_status}`}>
           {STATUS_LABEL[order.order_status]}
         </span>
-      </header>
+      </div>
+    </header>
 
       <ul className="orderLines">
         {order.items.map((line) => (

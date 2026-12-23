@@ -16,3 +16,6 @@ export const removeOrderItem = (orderId, itemId) =>
 
 export const cancelOrder = (orderId) =>
   request(`/api/orders/${orderId}`, { method: "DELETE" });
+
+export const deliverOrder = (orderId) =>
+  request(`/api/orders/${orderId}`, { method: "PATCH" });

@@ -382,3 +382,25 @@
     opacity: 0;
   }
 }
+
+.ordersOverlay .orderHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.ordersOverlay .deliverOrderButton {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--bordo);
+  border-radius: 0.7rem;
+  background: var(--bordo);
+  color: var(--krem);
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.ordersOverlay .deliverOrderButton:hover {
+  background: #521620;
+}
