@@ -6,6 +6,7 @@
 
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
 import "./TableOrdersModal.css";
 
 const STATUS_LABEL = {
@@ -85,6 +86,11 @@ export default function TableOrdersModal({
                 (await onCreateOrder(lines)) && setView("orders")
               }
             />
+          ) : table.incoming_reserv === 'Incoming' ? (
+              <div className="incomingReservationNotice">
+                <span className="noticeIcon">ⓘ</span>
+                <span>Bu masanın yaklaşan bir rezervasyonu var.</span>
+              </div>
           ) : orders.length === 0 ? (
             <p className="ordersEmpty">
               {occupied
@@ -106,8 +112,16 @@ export default function TableOrdersModal({
             </ul>
           )}
         </div>
+        
+        {view !== "new" && table.incoming_reserv === "Incoming" && (
+          <footer className="ordersFooter">
+            <Link className="panelLink" to="/waiter/reservation">
+              <span>Rezervasyonlara git</span>
+            </Link>
+          </footer>
+        )}
 
-        {view !== "new" && (
+        {view !== "new" && table.incoming_reserv !== "Incoming" && (
           <footer className="ordersFooter">
             <div className="ordersTotal">
               <span>Masa toplamı</span>

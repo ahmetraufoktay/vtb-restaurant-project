@@ -71,6 +71,17 @@
     0 0.8rem 2rem rgba(211, 47, 47, 0.4);
 }
 
+/* Rezervasyon gelen masa */
+.restaurantTables .table.incoming {
+  --masa-ust: #eac359;
+  --masa-alt: #be9a2d;
+  --sandalye: #614E2C;
+  border-color: rgba(248, 230, 159, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0.8rem 2rem rgba(241, 212, 98, 0.4);
+}
+
 .restaurantTables .table-id {
   font-family: "Cormorant Garamond", serif;
   font-size: 2.2rem;

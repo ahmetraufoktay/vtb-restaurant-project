@@ -653,3 +653,68 @@
 .action-buttons .delete-button:hover {
     background: #efd5d0;
 }
+
+.panelLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 17px;
+    border-radius: 8px;
+
+    background: #702b37;
+    color: #fff;
+    border: 1px solid #702b37;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.panelLink:hover {
+    background: #57212b;
+    border-color: #57212b;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(87, 33, 43, 0.2);
+}
+
+.panelLinkIcon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.panelLinkArrow {
+    margin-left: 5px;
+    font-size: 16px;
+    opacity: 0.75;
+}
+
+.incomingReservationNotice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 20px;
+    padding: 20px;
+
+    background: #fff8e9;
+    border: 1px solid #ead9b8;
+    border-radius: 10px;
+
+    color: #765b35;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.noticeIcon {
+    font-size: 20px;
+    color: #a77a36;
+}

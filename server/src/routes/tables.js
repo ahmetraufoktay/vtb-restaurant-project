@@ -6,7 +6,11 @@ const router = Router();
 
 router.get("/", async (_req, res) => {
   const { rows } = await pool.query(
-    "SELECT rtrim(table_no) AS table_no, capacity, table_status FROM dining_table ORDER BY table_no::int"
+    `SELECT rtrim(t.table_no) AS table_no, t.capacity, t.table_status, CASE WHEN (COUNT(r.customer_name) > 0) THEN 'Incoming' ELSE 'Available' END AS incoming_reserv
+    FROM dining_table t LEFT OUTER JOIN reservations r ON (
+      t.table_no = r.table_no AND r.reserv_date = CURRENT_DATE AND r.reserv_status = 'Waiting' AND r.start_time < (localtime + interval '2 hours'))
+    GROUP BY t.table_no
+    ORDER BY t.table_no::int`
   );
   res.json(rows);
 });

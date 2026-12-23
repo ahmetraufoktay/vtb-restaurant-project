@@ -107,7 +107,7 @@ export default function Restaurant() {
                 key={table.table_no}
                 tableNo={table.table_no}
                 capacity={table.capacity}
-                occupied={table.table_status === "Occupied"}
+                occupied={table.table_status === "Occupied" ? " occupied" : (table.incoming_reserv === "Incoming") ? " incoming" : ""}
                 onClick={() => handleTableClick(table)}
               />
             ))}

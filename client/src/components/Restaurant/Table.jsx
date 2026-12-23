@@ -9,12 +9,13 @@ export default function Table({ tableNo, capacity, occupied, onClick }) {
   const no = Number(tableNo); // sunucudan metin gelir ("2")
   const columnIndex = ((no - 1) % 5) + 1; // GRID yerleşimi
   const rowIndex = Math.floor((no - 1) / 5) + 1;
+  console.log()
 
   return (
     <button
       type="button"
       style={{ "--col": columnIndex, "--row": rowIndex }}
-      className={`table${occupied ? " occupied" : ""}`}
+      className={`table${occupied}`}
       onClick={onClick}
       aria-label={`Masa ${tableNo}, ${capacity} kişilik, ${occupied ? "dolu" : "boş"}`}
     >
