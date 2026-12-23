@@ -136,6 +136,10 @@ router.post("/update", async (req, res) => {
 		"UPDATE reservations SET reserv_status = 'Dining' WHERE reserv_status = 'Waiting' AND table_no = $1 AND reserv_date = $2 AND start_time = $3",
 		[table_no, reserv_date, start_time]
 	);
+	await query(
+		"UPDATE dining_table SET table_status = 'Occupied' WHERE table_status = 'Available' AND table_no = $1",
+		[table_no]
+	);
 	res.json(rows);
 });
 

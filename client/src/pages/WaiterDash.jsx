@@ -5,7 +5,8 @@ import userSVG from "../assets/restaurant/user.svg";
 function WaiterDash() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user")) ?? {};
-  const name = user.fname ?? "Misafir";
+  const fname = user.fname ?? "Misafir";
+  const lname = user.lname ?? "Misafir";
 
   function logout() {
     localStorage.removeItem("user");
@@ -20,10 +21,10 @@ function WaiterDash() {
           className="waiter-logout"
           onClick={logout}
           title="Çıkış yap"
-          aria-label={`${name}, çıkış yap`}
+          aria-label={`${fname}, çıkış yap`}
         >
           <img src={userSVG} alt="" />
-          <span>{name}</span>
+          <span>{fname} {lname}</span>
           <span className="waiter-logout-hint">Çıkış</span>
         </button>
       }
