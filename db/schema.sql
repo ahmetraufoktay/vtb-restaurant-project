@@ -1,7 +1,3 @@
-create sequence order_id_seq
-start with 1
-increment by 1;
-
 create table staff (
     staff_id char(5) primary key,
     fname varchar(20) not null,
@@ -65,6 +61,3 @@ create table reservations (
     foreign key (table_no) references dining_table,
     check (end_time > start_time)
 );
-
-create index idx_orders_date on orders(ordered_date);
-create index idx_item_category on item(category);

@@ -1,17 +1,46 @@
--- admin.sql
--- Admin ekranı raporlama ve yönetim fonksiyonları.
-
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+create sequence order_id_seq
+start with 1
+increment by 1;
+
+create or replace function clear_table_func()
+returns trigger
+language plpgsql as $$
+declare
+    curs cursor for (
+        select *
+        from orders
+        where orders.table_no = old.table_no and order_status <> 'Paid'
+    );
+begin
+    for satir in curs loop
+        update orders set order_status = 'Paid' where order_id = satir.order_id;
+    end loop;
+
+    update reservations set reserv_status = 'Over'
+    where table_no = old.table_no and reserv_date = current_date and reserv_status = 'Dining';
+
+    return new;
+end;
+$$;
+
+create or replace trigger clear_table_trig
+after update of table_status on dining_table
+for each row when (old.table_status = 'Occupied' and new.table_status = 'Available')
+execute procedure clear_table_func();
+
+
+create index idx_orders_date on orders(ordered_date);
+create index idx_item_category on item(category);
 
 CREATE SEQUENCE IF NOT EXISTS staff_id_seq START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE IF NOT EXISTS item_id_seq START WITH 11 INCREMENT BY 1;
-
 SELECT setval('item_id_seq', GREATEST(
     COALESCE((SELECT MAX(substring(rtrim(item_id) FROM 2)::INT) FROM item WHERE rtrim(item_id) ~ '^I[0-9]{4}$'), 0),
     10
 ));
 
--- 1. Gelir Raporu (Bar Chart: 'daily' | 'weekly' | 'monthly' | 'yearly')
 CREATE OR REPLACE FUNCTION fn_rapor_gelir(p_tip TEXT DEFAULT 'daily', p_adet INT DEFAULT NULL)
 RETURNS TABLE (etiket TEXT, siparis_sayisi BIGINT, toplam_gelir BIGINT)
 LANGUAGE sql STABLE AS $$
@@ -58,7 +87,6 @@ LANGUAGE sql STABLE AS $$
     ORDER BY s.bas;
 $$;
 
--- 2. Ayın Garsonu ve Ayın Şefi
 CREATE OR REPLACE FUNCTION fn_ayin_garsonu_ve_sefi(
     p_yil INT DEFAULT EXTRACT(YEAR FROM CURRENT_DATE)::INT,
     p_ay  INT DEFAULT EXTRACT(MONTH FROM CURRENT_DATE)::INT
@@ -87,7 +115,6 @@ LANGUAGE sql STABLE AS $$
     FROM perf p WHERE p.sira = 1 ORDER BY p.duty DESC;
 $$;
 
--- 3. En Çok Satan Ürünler (Top 5 - 10)
 CREATE OR REPLACE FUNCTION fn_en_cok_satan_urunler(p_limit INT DEFAULT 10)
 RETURNS TABLE (item_id TEXT, item_name VARCHAR, category VARCHAR, toplam_adet BIGINT, toplam_gelir BIGINT, mevcut_stok INT)
 LANGUAGE sql STABLE AS $$
@@ -102,7 +129,6 @@ LANGUAGE sql STABLE AS $$
     LIMIT LEAST(GREATEST(p_limit, 1), 10);
 $$;
 
--- 4. Personel (Staff) & Maaş İşlemleri
 CREATE OR REPLACE FUNCTION fn_staff_listele(p_duty VARCHAR DEFAULT NULL)
 RETURNS TABLE (staff_id TEXT, fname VARCHAR, lname VARCHAR, username VARCHAR, phone VARCHAR, duty VARCHAR, salary INT)
 LANGUAGE sql STABLE AS $$
@@ -173,7 +199,6 @@ BEGIN
 END;
 $$;
 
--- 5. Ürün & Stok İşlemleri
 CREATE OR REPLACE FUNCTION fn_urun_ekle(
     p_item_name VARCHAR, p_category VARCHAR, p_unit_price INT, p_stock INT DEFAULT 0, p_item_id CHAR(5) DEFAULT NULL
 )
