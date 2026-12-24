@@ -87,7 +87,7 @@ export default function TableOrdersModal({
                 (await onCreateOrder(lines)) && setView("orders")
               }
             />
-          ) : table.incoming_reserv === 'Incoming' ? (
+          ) : table.incoming_reserv === 'Incoming' && table.table_status !== "Occupied" ? (
               <div className="incomingReservationNotice">
                 <span className="noticeIcon">ⓘ</span>
                 <span>Bu masanın yaklaşan bir rezervasyonu var.</span>
@@ -115,7 +115,7 @@ export default function TableOrdersModal({
           )}
         </div>
         
-        {view !== "new" && table.incoming_reserv === "Incoming" && (
+        {view !== "new" && table.incoming_reserv === "Incoming" && table.table_status !== "Occupied" && (
           <footer className="ordersFooter">
             <Link className="panelLink" to="/waiter/reservation">
               <span>Rezervasyonlara git</span>
@@ -123,7 +123,7 @@ export default function TableOrdersModal({
           </footer>
         )}
 
-        {view !== "new" && table.incoming_reserv !== "Incoming" && (
+        {view !== "new" && (table.incoming_reserv !== "Incoming" || table.table_status === "Occupied") && (
           <footer className="ordersFooter">
             <div className="ordersTotal">
               <span>Masa toplamı</span>

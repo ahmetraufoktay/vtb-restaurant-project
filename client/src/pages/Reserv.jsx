@@ -186,6 +186,13 @@ function Reserv() {
 								<div className="empty-state">
 									<h2>Bir hata oluştu</h2>
 									<p>{error}</p>
+									<button
+										className="retryButton"
+										onClick={() => setRefreshKey(prev => prev + 1)}
+										type="button"
+									>
+										<span>🗘</span> Yeniden dene
+									</button>
 								</div>
 							</td>
 						</tr>

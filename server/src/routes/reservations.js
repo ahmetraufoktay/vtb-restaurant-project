@@ -49,8 +49,8 @@ router.get("/", async (req, res) => {
 
 	const whereClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
-	const { rows, notices } = await queryWithNotices("SELECT *, TO_CHAR(reserv_date, 'YYYY-MM-DD') AS reserv_date_display FROM reservations "
-		 + whereClause + " ORDER BY reserv_date, start_time", values);
+	const { rows, notices } = await queryWithNotices(`SELECT *, TO_CHAR(reserv_date, 'YYYY-MM-DD') AS reserv_date_display FROM reservations `
+		 + whereClause + ` ORDER BY reserv_date, CASE WHEN reserv_status = 'Waiting' THEN 0 ELSE 1 END, start_time`, values);
          
 	res.json(rows);
 });
@@ -133,6 +133,13 @@ router.post("/form", async (req, res) => {
 router.post("/update", async (req, res) => {
 	const { table_no, reserv_date, start_time } = req.body;
 	const { rows } = await query(
+		"SELECT table_status FROM dining_table WHERE table_no = $1",
+		[table_no]
+	);
+	if (rows[0]["table_status"] !== "Available") {
+		return res.status(500).json({ error: "Masa boş değil." });
+	}
+	await query(
 		"UPDATE reservations SET reserv_status = 'Dining' WHERE reserv_status = 'Waiting' AND table_no = $1 AND reserv_date = $2 AND start_time = $3",
 		[table_no, reserv_date, start_time]
 	);

@@ -47,17 +47,6 @@ router.post("/:tableNo/clear", async (req, res) => {
     if (table.rows.length === 0) {
       throw new HttpError(404, `Masa ${tableNo} bulunamadı`);
     }
-
-    await client.query(
-      "UPDATE orders SET order_status = 'Paid' WHERE table_no = $1 AND order_status <> 'Paid'",
-      [tableNo]
-    );
-    await client.query(
-      `UPDATE reservations SET reserv_status = 'Over'
-       WHERE table_no = $1 AND reserv_date = CURRENT_DATE
-         AND reserv_status = 'Dining'`,
-      [tableNo]
-    );
     await client.query(
       "UPDATE dining_table SET table_status = 'Available' WHERE table_no = $1",
       [tableNo]

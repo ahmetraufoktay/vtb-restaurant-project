@@ -719,3 +719,41 @@
     font-size: 20px;
     color: #a77a36;
 }
+
+.retryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 22px;
+    margin-top: 6px;
+
+    background: #702b37;
+    color: #fff;
+    border: 1px solid #702b37;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 575;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.retryButton:hover {
+    background: #57212b;
+    border-color: #57212b;
+    box-shadow: 0 3px 8px rgba(87, 33, 43, 0.2);
+    transform: translateY(-1px);
+}
+
+.retryButton:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.retryButton span {
+    font-size: 18px;
+    line-height: 1;
+}
