@@ -1,0 +1,155 @@
+/* Reports.css — Restaurant.css ile aynı bordo/krem/altın teması */
+
+.reportsPage {
+  --bordo: #6d1f2b;
+  --krem: #f8f1e4;
+  --altin: #c69c55;
+  --kahve: #3b2a22;
+  --cizgi: rgba(59, 42, 34, 0.14);
+  --kirmizi: #c62828;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: radial-gradient(circle at 1px 1px, rgba(109, 31, 43, 0.09) 1px, transparent 0) 0 0 / 2.2rem 2.2rem, var(--krem);
+  color: var(--kahve);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.reportsPage button, .reportsPage input, .reportsPage select { font: inherit; }
+.reportsPage button { cursor: pointer; }
+
+/* Üst bar */
+.reportsNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 2rem;
+  background: var(--bordo);
+  color: var(--krem);
+  border-bottom: 3px solid var(--altin);
+}
+.reportsNav .resApp, .reportsNav .userDetails { display: flex; align-items: center; gap: 0.8rem; }
+.reportsNav .navIcon { width: 3.2rem; height: 3.2rem; filter: invert(1); }
+.reportsNav .restaurantName { font-family: "Cormorant Garamond", serif; font-size: 2.6rem; }
+.reportsNav .logoutBtn {
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--krem);
+  font-size: 1.3rem;
+}
+
+/* Sekmeler */
+.reportsTabs {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.9rem 2rem;
+  background: #fffaf0;
+  border-bottom: 1px solid var(--cizgi);
+}
+.tabBtn {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.9rem;
+  background: white;
+  font-weight: 700;
+}
+.tabBtn.active { background: var(--bordo); border-color: var(--bordo); color: var(--krem); }
+
+/* İçerik */
+.reportsMain { width: 100%; max-width: 120rem; margin: 0 auto; padding: 2rem; }
+.reportsError {
+  margin-bottom: 1.4rem;
+  padding: 1rem 1.4rem;
+  border-left: 4px solid var(--kirmizi);
+  border-radius: 0.7rem;
+  background: #fdecea;
+  color: #8e1414;
+}
+.reportsGrid { display: flex; flex-direction: column; gap: 1.6rem; }
+.twoColGrid { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
+
+.adminCard {
+  background: white;
+  border: 1px solid var(--cizgi);
+  border-radius: 1.2rem;
+  padding: 1.6rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(59, 42, 34, 0.08);
+}
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--krem);
+}
+.cardHeader h2 { font-family: "Cormorant Garamond", serif; font-size: 2.4rem; color: var(--bordo); }
+.cardSub, .muted { font-size: 1.35rem; opacity: 0.75; }
+
+/* Buton ve seçiciler */
+.pillGroup { display: inline-flex; gap: 0.4rem; padding: 0.3rem; border-radius: 0.9rem; background: var(--krem); }
+.pillBtn { padding: 0.5rem 1.1rem; border: none; border-radius: 0.7rem; background: transparent; font-weight: 700; font-size: 1.3rem; }
+.pillBtn.active { background: var(--bordo); color: var(--krem); }
+
+.btn { padding: 0.7rem 1.3rem; border-radius: 0.8rem; border: 1px solid transparent; font-weight: 700; font-size: 1.35rem; }
+.btn.small { padding: 0.4rem 0.8rem; font-size: 1.25rem; }
+.btn.primary { background: var(--bordo); color: var(--krem); }
+.btn.gold { background: var(--altin); color: #231813; }
+.btn.ghost { background: white; border-color: var(--cizgi); color: var(--kahve); }
+.btn.danger { background: white; border-color: rgba(198, 40, 40, 0.35); color: var(--kirmizi); }
+
+/* Bar Chart */
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  height: 22rem;
+  padding-top: 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--cizgi);
+}
+.barCol { flex: 1; min-width: 4.5rem; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.4rem; }
+.barValue { font-size: 1.15rem; font-weight: 700; }
+.barTrack { width: 100%; max-width: 4.4rem; flex: 1; display: flex; align-items: flex-end; }
+.barFill { width: 100%; border-radius: 0.6rem 0.6rem 0 0; background: linear-gradient(180deg, var(--altin), var(--bordo)); }
+.barFill.zero { background: rgba(59, 42, 34, 0.2); }
+.barLabel { font-size: 1.15rem; padding-bottom: 0.4rem; white-space: nowrap; }
+
+/* Kartlar ve Listeler */
+.awardsGrid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.awardBox { padding: 1.2rem; border-radius: 1rem; background: #fffaf0; border: 1px solid rgba(198, 156, 85, 0.45); }
+.awardBox h3 { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; margin: 0.5rem 0 0.2rem; }
+.topList { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.topList li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-radius: 0.8rem; background: #fffaf0; border: 1px solid var(--cizgi); }
+
+/* Yönetim Formları ve Tablo */
+.toolbarRow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+.inlineForm, .inlineCell, .rowActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.reportsPage input, .reportsPage select { padding: 0.5rem 0.8rem; border: 1px solid var(--cizgi); border-radius: 0.7rem; background: #fffaf0; }
+.yearInput, .inlineCell input { width: 7.5rem; }
+
+.inlineCardForm { margin-bottom: 1.4rem; padding: 1.2rem; border-radius: 1rem; background: #fffaf0; border: 1px solid var(--altin); }
+.inlineCardForm h3 { margin-bottom: 0.9rem; font-family: "Cormorant Garamond", serif; font-size: 2rem; color: var(--bordo); }
+.formGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+
+.tableWrap { overflow-x: auto; }
+.adminTable { width: 100%; border-collapse: collapse; font-size: 1.35rem; }
+.adminTable th, .adminTable td { padding: 0.8rem; text-align: left; border-bottom: 1px solid var(--cizgi); white-space: nowrap; }
+
+.badge { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 2rem; font-size: 1.2rem; font-weight: 700; }
+.role-Manager { background: #f3e0e3; color: var(--bordo); }
+.role-Waiter { background: #e3eaf3; color: #294868; }
+.role-Cook { background: #fff3d6; color: #8a5a00; }
+.badge.ok { background: #dff3e4; color: #1e6b34; }
+.badge.out { background: #fdecea; color: var(--kirmizi); }
+
+@media screen and (min-width: 900px) {
+  .twoColGrid, .awardsGrid { grid-template-columns: 1fr 1fr; }
+}
