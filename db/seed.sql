@@ -13,7 +13,7 @@ INSERT INTO staff VALUES (
 
 INSERT INTO staff (staff_id, fname, lname, username, password_hash, phone, duty, salary)
 VALUES (
-    '33333',
+    '22222',
     'John',
     'Delivers',
     'waiter',

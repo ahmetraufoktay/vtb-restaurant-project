@@ -1,3 +1,10 @@
+-- Active: 1793889967275@@localhost@5432@skib
+begin;
+
+create sequence order_id_seq
+start with 1
+increment by 1;
+
 create table staff (
     staff_id char(5) primary key,
     fname varchar(20) not null,
@@ -61,3 +68,5 @@ create table reservations (
     foreign key (table_no) references dining_table,
     check (end_time > start_time)
 );
+
+commit;

@@ -1,9 +1,5 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-create sequence order_id_seq
-start with 1
-increment by 1;
-
 create or replace function clear_table_func()
 returns trigger
 language plpgsql as $$
