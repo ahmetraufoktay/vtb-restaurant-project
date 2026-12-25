@@ -1,3 +1,4 @@
+BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 create or replace function clear_table_func()
@@ -101,7 +102,7 @@ LANGUAGE sql STABLE AS $$
         JOIN orders o
           ON o.ordered_date >= make_date(p_yil, p_ay, 1)
          AND o.ordered_date < (make_date(p_yil, p_ay, 1) + INTERVAL '1 month')::DATE
-         AND ((s.duty = 'Waiter' AND o.waiter_id = s.staff_id)
+         AND ((s.duty = 'Waiter' AND o.waiter_id = s.staff_id AND o.order_status = 'Paid')
            OR (s.duty = 'Cook'   AND o.cook_id = s.staff_id AND o.order_status IN ('Ready', 'Served', 'Paid')))
         LEFT JOIN order_item oi ON oi.order_id = o.order_id
         WHERE s.duty IN ('Waiter', 'Cook')
@@ -234,3 +235,80 @@ CREATE OR REPLACE FUNCTION fn_urun_sil(p_item_id CHAR(5))
 RETURNS BOOLEAN LANGUAGE sql AS $$
     DELETE FROM item WHERE item_id = p_item_id RETURNING TRUE;
 $$;
+
+CREATE OR REPLACE VIEW v_order_list AS
+SELECT
+    o.order_id,
+    o.ordered_date,
+    o.order_status,
+    RTRIM(o.table_no) AS table_no,
+    RTRIM(o.waiter_id) AS waiter_id,
+    RTRIM(o.cook_id) AS cook_id,
+
+    COALESCE(
+        JSON_AGG(
+            JSON_BUILD_OBJECT(
+                'item_id', RTRIM(oi.item_id),
+                'item_name', i.item_name,
+                'amount', oi.amount,
+                'unit_price', oi.unit_price
+            )
+            ORDER BY i.item_name
+        ) FILTER (WHERE oi.order_id IS NOT NULL),
+        '[]'::json
+    ) AS items
+FROM orders o
+LEFT JOIN order_item oi ON oi.order_id = o.order_id LEFT JOIN item i ON i.item_id = oi.item_id
+GROUP BY
+    o.order_id,
+    o.ordered_date,
+    o.order_status,
+    o.table_no,
+    o.waiter_id,
+    o.cook_id;
+
+
+CREATE OR REPLACE FUNCTION fn_urun_satis_raporu(p_limit INT)
+RETURNS TABLE (
+    item_id TEXT,
+    item_name TEXT,
+    category VARCHAR,
+    toplam_adet BIGINT,
+    toplam_gelir NUMERIC,
+    mevcut_stok INT
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_urun RECORD;
+BEGIN
+    FOR v_urun IN
+        SELECT
+            RTRIM(i.item_id)::TEXT AS item_id,
+            i.item_name::TEXT AS item_name,
+            i.category::VARCHAR AS category,
+            SUM(oi.amount)::BIGINT AS toplam_adet,
+            SUM(oi.amount * oi.unit_price)::NUMERIC AS toplam_gelir,
+            SUM(i.stock)::INT AS mevcut_stok
+        FROM item i
+        JOIN order_item oi ON oi.item_id = i.item_id
+        JOIN orders o ON o.order_id = oi.order_id
+        WHERE o.order_status = 'Paid'
+        GROUP BY i.item_id, i.item_name, i.category
+        HAVING SUM(oi.amount) >= 1
+        ORDER BY toplam_adet DESC
+        LIMIT p_limit
+    LOOP
+        item_id := v_urun.item_id;
+        item_name := v_urun.item_name;
+        category := v_urun.category;
+        toplam_adet := v_urun.toplam_adet;
+        toplam_gelir := v_urun.toplam_gelir;
+        mevcut_stok := v_urun.mevcut_stok;
+
+        RETURN NEXT;
+    END LOOP;
+END;
+$$;
+
+COMMIT;

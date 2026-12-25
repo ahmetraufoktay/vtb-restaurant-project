@@ -1,25 +1,7 @@
 import { Router } from "express";
-import { pool, queryWithNotices } from "../db.js";
+import { query, queryWithNotices, withTransaction } from "../db.js";
 
 const router = Router();
-
-async function query (q, p) {
-    const client = await pool.connect();
-    let res
-    try {
-        await client.query('BEGIN');
-        try {
-            res = await client.query(q, p)
-            await client.query('COMMIT')
-        } catch (err) {
-            await client.query('ROLLBACK')
-            throw err
-        }
-    } finally {
-        client.release();
-    }
-    return res
-};
 
 router.get("/", async (req, res) => {
 	const { search, date, status } = req.query;
@@ -50,7 +32,8 @@ router.get("/", async (req, res) => {
 	const whereClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
 	const { rows, notices } = await queryWithNotices(`SELECT *, TO_CHAR(reserv_date, 'YYYY-MM-DD') AS reserv_date_display FROM reservations `
-		 + whereClause + ` ORDER BY reserv_date, CASE WHEN reserv_status = 'Waiting' THEN 0 ELSE 1 END, start_time`, values);
+		 + whereClause + ` ORDER BY CASE WHEN reserv_date >= CURRENT_DATE THEN 0 ELSE 1 END,
+		  reserv_date, CASE WHEN reserv_status = 'Waiting' THEN 0 ELSE 1 END, start_time`, values);
          
 	res.json(rows);
 });
@@ -72,62 +55,57 @@ router.post("/form", async (req, res) => {
 		return res.status(401).json({ error: "Mesai saatleri dışı"});
 	}
 
-    const client = await pool.connect();
-	try {
-		await client.query("BEGIN");
-
-		const tables = await client.query(
-            "SELECT table_no \
-            FROM dining_table \
-            ORDER BY table_no \
-            FOR UPDATE"
-		);
+    const selectedTable = await withTransaction(async (client) => {
+		await client.query(`
+			SELECT table_no
+			FROM dining_table
+			ORDER BY table_no
+			FOR UPDATE
+		`);
 
 		const { rows } = await client.query(
-			"SELECT table_no \
-			FROM dining_table t \
-			WHERE capacity >= $1 AND NOT EXISTS ( \
-				SELECT * \
-				FROM reservations r \
-				WHERE t.table_no = r.table_no AND r.reserv_date = $2 AND $3 < r.end_time AND $4 > r.start_time) \
-			ORDER BY capacity, table_no",
+			`SELECT table_no
+			FROM dining_table t
+			WHERE capacity >= $1
+			AND NOT EXISTS (
+				SELECT *
+				FROM reservations r
+				WHERE t.table_no = r.table_no
+					AND r.reserv_date = $2
+					AND $3 < r.end_time
+					AND $4 > r.start_time
+			)
+			ORDER BY capacity, table_no`,
 			[people, reserv_date, start_time, end_time]
 		);
 
-		const u = rows[0];
-		if (!u) {
-			return res.status(401).json({ error: "Uygun masa bulunamadı" });
+		const selected = rows[0];
+
+		if (!selected) {
+			return null;
 		}
 
 		await client.query(`
-            INSERT INTO reservations (
-                table_no, reserv_date, start_time,
-                end_time, people, customer_name,
-                customer_phone, reserv_status
-            )
-            VALUES ($1, $2, $3, $4, $5, $6, $7, 'Waiting')
-        `, [
-            u["table_no"],
-            reserv_date,
-            start_time,
-            end_time,
-            people,
-            customer_name,
-            customer_phone
-        ]);
+			INSERT INTO reservations (
+				table_no, reserv_date, start_time,
+				end_time, people, customer_name,
+				customer_phone, reserv_status
+			)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, 'Waiting')
+		`, [ selected.table_no, reserv_date, start_time, end_time, people, customer_name, customer_phone]);
 
-		await client.query("COMMIT");
+		return selected.table_no;
+	});
 
-        res.status(201).json({ message: "Rezervasyon oluşturuldu" });
+	if (!selectedTable) {
+		return res.status(409).json({
+			error: "Uygun masa bulunamadı"
+		});
 	}
-	catch (err) {
-        await client.query("ROLLBACK");
-        console.error(err);
-        res.status(500).json({ error: "Rezervasyon oluşturulamadı" });
-	}
-	finally {
-        client.release();
-    }
+
+	res.status(201).json({
+		message: "Rezervasyon oluşturuldu"
+	});
 });
 
 router.post("/update", async (req, res) => {

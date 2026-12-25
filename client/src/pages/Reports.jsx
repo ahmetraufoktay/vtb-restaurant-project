@@ -12,9 +12,11 @@ import { useNavigate } from "react-router";
 
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
-export default function Reports({ myRestaurant = { name: "KANATÇI IBO" } }) {
+export default function Reports() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user")) ?? {};
+  const fname = user.fname ?? "Misafir";
+  const lname = user.lname ?? "Misafir";
   const now = new Date();
 
   const [tab, setTab] = useState("reports");
@@ -76,14 +78,19 @@ export default function Reports({ myRestaurant = { name: "KANATÇI IBO" } }) {
       <nav className="reportsNav">
         <div className="resApp">
           <img className="navIcon" src={restaurantIcon} alt="Restaurant Icon" />
-          <h1>RESAPP</h1>
+          <h1 className="waiter-brand-name">TableFlow</h1>
         </div>
-        <h1 className="restaurantName">{myRestaurant.name}</h1>
         <div className="userDetails">
-          <img className="navIcon" src={userSVG} alt="Admin" />
-          <h2>{user.fname ?? "Admin"}</h2>
-          <button type="button" className="logoutBtn" onClick={() => { localStorage.removeItem("user"); navigate("/login"); }}>
-            Çıkış
+          <button
+            type="button"
+            className="waiter-logout"
+            onClick={() => { localStorage.removeItem("user"); navigate("/login"); }}
+            title="Çıkış yap"
+            aria-label={`${fname}, çıkış yap`}
+          >
+            <img src={userSVG} alt="" />
+            <span>{fname} {lname}</span>
+            <span className="waiter-logout-hint">Çıkış</span>
           </button>
         </div>
       </nav>

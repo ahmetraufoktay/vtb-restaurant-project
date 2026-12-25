@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import WaiterLayout from "../components/WaiterLayout";
 import userSVG from "../assets/restaurant/user.svg";
+import { logout as logoutRequest } from "../api/auth";
 
 function WaiterDash() {
   const navigate = useNavigate();
@@ -8,9 +9,16 @@ function WaiterDash() {
   const fname = user.fname ?? "Misafir";
   const lname = user.lname ?? "Misafir";
 
-  function logout() {
-    localStorage.removeItem("user");
-    navigate("/login", { replace: true });
+  async function logout() {
+      try {
+          await logoutRequest();
+
+          localStorage.removeItem("user");
+          navigate("/login", { replace: true });
+
+      } catch (err) {
+          console.error("Logout failed:", err);
+      }
   }
 
   return (

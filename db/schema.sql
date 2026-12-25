@@ -1,4 +1,3 @@
--- Active: 1793889967275@@localhost@5432@skib
 begin;
 
 create sequence order_id_seq

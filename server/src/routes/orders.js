@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { withTransaction } from "../db.js";
+import { query, withTransaction } from "../db.js";
 import { HttpError } from "../errors.js";
 
 const router = Router();
@@ -83,10 +83,6 @@ router.post("/", async (req, res) => {
       );
     }
 
-    await client.query(
-      "UPDATE dining_table SET table_status = 'Occupied' WHERE table_no = $1",
-      [tableNo]
-    );
     return newOrderId;
   });
 
@@ -234,6 +230,22 @@ router.patch("/:orderId", async (req, res) => {
   });
 
   res.json({ ok: true });
+});
+
+// ŞEF İÇİN
+router.get("/queue", async (req, res) => {
+    const { rows } = await query(`
+        SELECT *
+        FROM v_order_list
+        WHERE order_status = 'Taken'
+        UNION
+        SELECT *
+        FROM v_order_list
+        WHERE order_status = 'Ready'
+        ORDER BY order_id
+    `);
+
+    res.json(rows);
 });
 
 export default router;

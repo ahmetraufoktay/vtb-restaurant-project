@@ -1,19 +1,19 @@
 import { Router } from "express";
-import { pool } from "../db.js";
+import { query } from "../db.js";
 import { HttpError } from "../errors.js";
 
 const router = Router();
 
 async function q(text, params = []) {
-  try {
-    return (await pool.query(text, params)).rows;
-  } catch (err) {
-    if (err.code === "23505") throw new HttpError(409, "Bu ID veya kullanıcı adı zaten kayıtlı.");
-    if (err.code === "23503") throw new HttpError(409, "Sipariş geçmişi olduğu için silinemez.");
-    if (err.code === "23514") throw new HttpError(400, "Geçersiz değer (negatif sayı veya hatalı rol).");
-    if (err.code === "P0001") throw new HttpError(400, err.message);
-    throw err;
-  }
+    try {
+        return (await query(text, params)).rows;
+    } catch (err) {
+        if (err.code === "23505") throw new HttpError(409, "Bu ID veya kullanıcı adı zaten kayıtlı.");
+        if (err.code === "23503") throw new HttpError(409, "Sipariş geçmişi olduğu için silinemez.");
+        if (err.code === "23514") throw new HttpError(400, "Geçersiz değer (negatif sayı veya hatalı rol).");
+        if (err.code === "P0001") throw new HttpError(400, err.message);
+        throw err;
+    }
 }
 
 // Raporlar
@@ -40,13 +40,16 @@ router.get("/reports/staff-of-month", async (req, res) => {
 });
 
 router.get("/reports/top-items", async (req, res) => {
-  const limit = Number(req.query.limit) || 10;
-  const rows = await q("SELECT * FROM fn_en_cok_satan_urunler($1)", [limit]);
-  res.json(rows.map((r) => ({
-    ...r,
-    toplam_adet: Number(r.toplam_adet),
-    toplam_gelir: Number(r.toplam_gelir),
-  })));
+    const limit = Number(req.query.limit) || 10;
+    const rows = await q(
+        "SELECT * FROM fn_urun_satis_raporu($1)",
+        [limit]
+    );
+    res.json(rows.map((r) => ({
+        ...r,
+        toplam_adet: Number(r.toplam_adet),
+        toplam_gelir: Number(r.toplam_gelir)
+    })));
 });
 
 // Personel & Maaş

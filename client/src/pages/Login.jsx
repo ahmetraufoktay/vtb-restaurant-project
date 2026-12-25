@@ -20,23 +20,24 @@ function Login() {
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
+      e.preventDefault();
+      setError("");
 
-    try {
-      const data = await login(username, pass);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate(DUTY_PAGE[data.user.duty]);
-    } catch (err) {
-      setError(err.message);
-    }
+      try {
+          const data = await login(username, pass);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          navigate(DUTY_PAGE[data.user.duty]);
+      }
+      catch (err) {
+          setError(err.message);
+      }
   }
 
   return (
     <main id="login">
       <h1>
         <img src={forkSvg} alt="restaurantLogo" />
-        Restoran Yönetim Sistemi
+        TableFlow
       </h1>
       <div id="loginFormContainer">
         <form id="loginForm" onSubmit={handleSubmit}>
@@ -49,7 +50,7 @@ function Login() {
             <input
               type="text"
               id="nameInput"
-              placeholder="Örn: rauf"
+              placeholder="Örn: waiter"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
@@ -60,7 +61,7 @@ function Login() {
             <input
               type="password"
               id="passInput"
-              placeholder="*********"
+              placeholder="*****"
               value={pass}
               onChange={(e) => setPass(e.target.value)}
               required
@@ -68,6 +69,15 @@ function Login() {
           </label>
           {error && <p className="error">{error}</p>}
           <button type="submit">Giriş Yap</button>
+          <p className="demo-accounts">
+            <strong>Test Hesapları (Kullanıcı Adı – Şifre)</strong>
+            <br />
+            Manager: admin – admin
+            <br />
+            Waiter: waiter – waiter
+            <br />
+            Chef: cook – cook
+          </p>
         </form>
       </div>
     </main>

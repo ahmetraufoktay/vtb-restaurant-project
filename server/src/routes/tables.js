@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { pool, withTransaction } from "../db.js";
+import { query, withTransaction } from "../db.js";
 import { HttpError } from "../errors.js";
 
 const router = Router();
 
 router.get("/", async (_req, res) => {
-  const { rows } = await pool.query(
+  const { rows } = await query(
     `SELECT rtrim(t.table_no) AS table_no, t.capacity, t.table_status, CASE WHEN (COUNT(r.customer_name) > 0) THEN 'Incoming' ELSE 'Available' END AS incoming_reserv
     FROM dining_table t LEFT OUTER JOIN reservations r ON (
       t.table_no = r.table_no AND r.reserv_date = CURRENT_DATE AND r.reserv_status = 'Waiting' AND r.start_time < (localtime + interval '2 hours'))
@@ -16,20 +16,13 @@ router.get("/", async (_req, res) => {
 });
 
 router.get("/:tableNo/orders", async (req, res) => {
-  const { rows } = await pool.query(
+  const { rows } = await query(
     `
-    SELECT o.order_id, o.ordered_date::text AS ordered_date, o.order_status,
-           rtrim(o.table_no) AS table_no, o.waiter_id, o.cook_id,
-           json_agg(json_build_object(
-             'item_id', oi.item_id, 'item_name', i.item_name,
-             'amount', oi.amount, 'unit_price', oi.unit_price
-           ) ORDER BY i.item_name) AS items
-    FROM orders o
-    JOIN order_item oi USING (order_id)
-    JOIN item i USING (item_id)
-    WHERE o.table_no = $1 AND o.order_status <> 'Paid'
-    GROUP BY o.order_id
-    ORDER BY o.order_id
+    SELECT *
+    FROM v_order_list
+    WHERE table_no = $1
+      AND order_status <> 'Paid'
+    ORDER BY order_id;
   `,
     [req.params.tableNo]
   );
